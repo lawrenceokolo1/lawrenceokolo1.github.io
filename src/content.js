@@ -3,7 +3,6 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/lawrence-okolo",
   huggingface: "https://huggingface.co/Lawrence-okolo",
   email: "okololawrence48@yahoo.com",
-  vasiEmail: "lawrence@vasi.ca",
 };
 
 export const NAV = [
@@ -13,12 +12,16 @@ export const NAV = [
   { label: "Experience", href: "/#experience" },
 ];
 
+/** Shown in the hero and contact sections. */
+export const AVAILABILITY =
+  "Available for freelance, contract and consulting work in AI, machine learning, data engineering and robotics.";
+
 /** Quick facts in the homepage About strip. */
 export const ABOUT_FACTS = [
-  { k: "Now", v: "Lead AI Engineer, HUGE · Co-founder, VASI Systems" },
-  { k: "Focus", v: "Robotics, spatial AI, edge AI on NVIDIA Jetson, AI agents for ROS 2" },
+  { k: "Now", v: "Lead AI Engineer, HUGE · Robotics R&D, VASI Systems" },
+  { k: "Focus", v: "Applied AI, machine learning, data engineering, robotics" },
   { k: "Education", v: "Master's, Applied Machine Intelligence, Northeastern University" },
-  { k: "Healthcare", v: "PHSA LearningHub: privacy & cybersecurity, OH&S, partner engagement" },
+  { k: "Open to", v: "Freelance, contract and consulting engagements" },
 ];
 
 /**
@@ -26,25 +29,6 @@ export const ABOUT_FACTS = [
  * an image path, or a named SVG motif drawn in Visual.jsx.
  */
 export const PROJECTS = [
-  {
-    id: "vasi",
-    featured: true,
-    kicker: "Robotics · Spatial AI",
-    title: "VASI spatial platform",
-    summary:
-      "Turns hospital floor plans into a live model of the building, every room, corridor, lift, and door, so autonomous robots and people can navigate it. The foundation for VASI's hospital robots.",
-    points: [
-      "Floor plans to a routable building model, no manual scanning",
-      "One map shared by robots, wayfinding, and building insight",
-      "Running live in the browser today",
-    ],
-    stack: ["TypeScript", "Spatial graphs", "Routing", "Robotics"],
-    links: [
-      { label: "Open the live map", href: "https://spatial.vasi.ca/jj" },
-      { label: "vasi.ca", href: "https://vasi.ca" },
-    ],
-    visual: "/img/vasi-map.webp",
-  },
   {
     id: "agenticros",
     featured: true,
@@ -68,21 +52,22 @@ export const PROJECTS = [
     caption: "Presenting the AgenticROS stack · BC + AI, Mar 2026 · Photo: Michelle Diamond",
   },
   {
-    id: "microbot",
-    line: "Small autonomous robot designed, wired, and programmed in the VASI lab.",
-    kicker: "Robotics · Hardware",
-    title: "VASI Microbot",
+    id: "vasi",
+    featured: true,
+    kicker: "Spatial computing · Robotics · at VASI Systems",
+    title: "Spatial platform and autonomous robots",
     summary:
-      "A small-scale robot that represents what VASI is building: designed, wired, and programmed in our Vancouver lab as part of our work in autonomous robotics and spatial intelligence.",
+      "Work at VASI Systems: a platform that turns building floor plans into a live, routable model of every room, corridor, lift, and door, plus the robots that navigate it.",
     points: [
-      "Built end to end in-house: hardware, wiring, and software",
-      "Demoed at the Vancouver Physical AI Workshop hosted by Voxel51",
-      "A testbed for the autonomy behind VASI's hospital logistics robots",
+      "Floor plans to a routable building model, no manual scanning",
+      "One map shared by robots, wayfinding, and building insight",
+      "VASI Microbot: built in-house end to end, demoed at the Vancouver Physical AI Workshop",
     ],
-    stack: ["Robotics", "Embedded", "Autonomy"],
+    stack: ["TypeScript", "Spatial graphs", "Routing", "ROS 2", "Embedded"],
     links: [
-      { label: "vasi.ca", href: "https://vasi.ca" },
+      { label: "Open the live map", href: "https://spatial.vasi.ca/jj" },
     ],
+    visual: "/img/vasi-map.webp",
   },
   {
     id: "fery",
@@ -94,7 +79,6 @@ export const PROJECTS = [
     points: [
       "Multi-model stack: retrieval, self-evaluation, and response generation",
       "Launched on Quebec, one of Canada's most complex ferry networks",
-      "The same language layer powers robot-to-staff communication at VASI",
     ],
     stack: ["TypeScript", "LLMs", "RAG", "Evaluation"],
     links: [
@@ -160,15 +144,15 @@ export const PROJECTS = [
 export const EXPERIENCE = [
   {
     period: "2025 – Now",
-    org: "VASI Systems",
-    role: "Health Robotics R&D",
-    body: "Building the robots, the spatial platform, and the AI stack behind VASI: hospital mapping, route planning, and natural-language interaction with staff. Leading the move from a classical navigation stack to reinforcement learning, working across Unitree and AgiBot quadrupeds and our own custom robots, including the VASI Microbot built in our Vancouver lab.",
-  },
-  {
-    period: "2025 – Now",
     org: "HUGE",
     role: "Lead AI Engineer",
     body: "Leading AI engineering across robotics and applied AI, from model development to deployment infrastructure.",
+  },
+  {
+    period: "2025 – Now",
+    org: "VASI Systems",
+    role: "Robotics R&D",
+    body: "Building the spatial platform, robots, and AI stack for indoor autonomous navigation. Leading the move from a classical navigation stack to reinforcement learning across Unitree and AgiBot quadrupeds and custom robots.",
   },
   {
     period: "2024",
@@ -196,7 +180,7 @@ export const EDUCATION = {
 };
 
 export const STACK = [
-  { cat: "Robots & platforms", items: ["Unitree quadrupeds", "AgiBot quadrupeds", "Custom robots (VASI Microbot)", "AMD Ryzen", "ROS 2"] },
+  { cat: "Robots & platforms", items: ["Unitree quadrupeds", "AgiBot quadrupeds", "Custom robots", "AMD Ryzen", "ROS 2"] },
   { cat: "NVIDIA", items: ["Jetson platform", "Isaac ROS", "Isaac Sim", "Cosmos", "TensorRT", "CUDA"] },
   { cat: "Robotics software", items: ["SLAM & localization", "Multi-sensor fusion", "Path planning & obstacle avoidance", "Reinforcement learning", "Model predictive control", "Fleet management & task dispatch", "Zenoh"] },
   { cat: "Deployment & field ops", items: ["Robot commissioning", "Sensor calibration (LiDAR, RGB-D, IMU)", "Site mapping", "Routes & safety zones", "Elevator & door integration", "Charging docks", "Runbooks"] },
@@ -235,68 +219,62 @@ export const NOTES = [
 ];
 
 export const MISSION = {
-  statement: "Making indoor spaces understandable to AI.",
-  body: "Hospitals are some of the hardest buildings on earth for a machine to work in. I'm building the spatial intelligence that lets autonomous systems understand them, navigate them, and work alongside the people inside, starting with hospital logistics at VASI.",
+  statement: "Building intelligent systems across software, data, and the physical world.",
+  body: "I work across the full path from data to deployed system: the pipelines that feed models, the models themselves, and the software and robots that put them to work.",
   stages: [
     {
       num: "01",
-      title: "Map",
-      body: "Turn a building's floor plans into a live, routable model: every room, corridor, lift, door, and access rule.",
-      proof: { label: "VASI spatial platform", href: "#vasi" },
+      title: "AI & LLM systems",
+      body: "Retrieval-augmented generation, agentic workflows, and production LLM applications with evaluation built in.",
+      proof: { label: "AgenticROS & Fery", href: "#agenticros" },
     },
     {
       num: "02",
-      title: "Understand",
-      body: "Give machines reasoning about the space: vision-language models on edge hardware and policies learned through reinforcement learning.",
-      proof: { label: "Field notes", href: "#notes" },
+      title: "Machine learning & data",
+      body: "Recommendation, forecasting, and computer vision models, and the data infrastructure and MLOps that keep them reliable.",
+      proof: { label: "Visual product search", href: "#vit-faiss" },
     },
     {
       num: "03",
-      title: "Act",
-      body: "Robots and agents that move through the building, take requests in plain language, and report what they see.",
-      proof: { label: "AgenticROS & Microbot", href: "#agenticros" },
+      title: "Robotics & physical AI",
+      body: "Spatial mapping, autonomous navigation, reinforcement learning, and vision-language models on edge hardware.",
+      proof: { label: "Spatial platform & robots", href: "#vasi" },
     },
   ],
 };
 
-/** VASI business goes to the company inbox; everything else to the personal one. */
-const mail = (subject, to = LINKS.email) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
+const mail = (subject) => `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}`;
 
-/** Who I want to work with; each opens an email with the subject filled in. */
-export const PARTNERS = [
+/** Engagements I take on; each opens an email with the subject filled in. */
+export const SERVICES = [
   {
-    who: "Hospitals & health authorities",
-    body: "Autonomous logistics and indoor wayfinding for your facility, built on a live map of your building.",
-    cta: "Talk about your facility",
-    href: mail("Hospital partnership", LINKS.vasiEmail),
+    who: "AI & LLM applications",
+    body: "RAG systems, AI agents, and LLM features built for production, with retrieval, evaluation, and monitoring.",
+    cta: "Discuss an AI project",
+    href: mail("AI / LLM project"),
   },
   {
-    who: "Robotics & hardware companies",
-    body: "Bring your robots onto VASI's spatial platform, or connect ROS 2 fleets to AI agents through AgenticROS.",
-    cta: "Explore an integration",
-    href: mail("Robotics integration", LINKS.vasiEmail),
+    who: "Machine learning models",
+    body: "Recommendation, prediction, and computer vision models, from prototype to a deployed, tested service.",
+    cta: "Discuss an ML project",
+    href: mail("Machine learning project"),
   },
   {
-    who: "Research & academia",
-    body: "Collaborate on reinforcement learning, spatial AI, and vision-language models running on edge hardware.",
-    cta: "Propose a collaboration",
-    href: mail("Research collaboration"),
+    who: "Data engineering",
+    body: "Data pipelines, data quality, and the infrastructure that analytics and ML depend on.",
+    cta: "Discuss a data project",
+    href: mail("Data engineering project"),
   },
   {
-    who: "Investors & programs",
-    body: "VASI is part of the Google for Startups Cloud Program and NVIDIA Inception. Happy to share where we're headed.",
+    who: "Robotics & autonomy",
+    body: "ROS 2 integration, navigation, edge AI on NVIDIA Jetson, and connecting robots to AI agents.",
+    cta: "Discuss a robotics project",
+    href: mail("Robotics project"),
+  },
+  {
+    who: "Consulting & contract roles",
+    body: "Technical advice, architecture reviews, and short- or long-term contract engineering.",
     cta: "Start a conversation",
-    href: mail("VASI investment conversation", LINKS.vasiEmail),
+    href: mail("Contract / consulting engagement"),
   },
-  {
-    who: "Events & communities",
-    body: "Talks and live robot demos on agentic AI, ROS 2, and physical AI, like the BC + AI meetup opener.",
-    cta: "Invite me to speak",
-    href: mail("Speaking invitation"),
-  },
-];
-
-export const BACKERS = [
-  { name: "Google for Startups Cloud Program", src: "/img/backer-google.webp" },
-  { name: "NVIDIA Inception Program", src: "/img/backer-nvidia.webp" },
 ];

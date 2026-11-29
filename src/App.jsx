@@ -6,7 +6,7 @@ import { useScrollMemory } from "./navigation.jsx";
 import Post, { NotFound, NotesIndex } from "./Post.jsx";
 import { POSTS } from "./posts.jsx";
 import {
-  ABOUT_FACTS, BACKERS, EDUCATION, EXPERIENCE, LINKS, MISSION, NAV, NOTES, PARTNERS, PROJECTS, STACK,
+  ABOUT_FACTS, AVAILABILITY, EDUCATION, EXPERIENCE, LINKS, MISSION, NAV, NOTES, PROJECTS, SERVICES, STACK,
 } from "./content.js";
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
@@ -53,16 +53,16 @@ function Hero() {
       <div className="wrap hero__copy">
         <p className="hero__meta">
           <span>Lawrence Okolo</span>
-          <span>Health robotics R&amp;D · VASI Systems</span>
+          <span>AI Engineer · Machine Learning · Data · Robotics</span>
           <span>Vancouver, BC</span>
         </p>
         <h1 className="hero__title">{MISSION.statement}</h1>
         <p className="hero__lead">
-          I'm Lawrence Okolo, a machine learning engineer building the spatial intelligence and robots that let
-          autonomous systems work inside hospitals.
+          I'm Lawrence Okolo, an AI and machine learning engineer working across LLM systems, data engineering, and
+          robotics. {AVAILABILITY}
         </p>
         <div className="hero__actions">
-          <a href="#partner" className="btn">Partner with me</a>
+          <a href="#partner" className="btn">Work with me</a>
           <a href="#work" className="btn btn--ghost">See the work</a>
         </div>
       </div>
@@ -81,12 +81,12 @@ function AboutIntro() {
             <img src="/img/victoria.webp" alt="Lawrence Okolo in Victoria, BC" loading="lazy" decoding="async" />
           </figure>
           <div>
-            <h2 className="section__title">Engineer by trade. Founder by choice.</h2>
+            <h2 className="section__title">Hands-on engineer, from data to deployment.</h2>
             <p className="about-strip__lead">
-              I build AI systems that work in the physical world. As co-founder of VASI Systems, I lead the robotics,
-              spatial intelligence, and AI behind autonomous robots for hospitals. As Lead AI Engineer at HUGE, I take
-              AI from model development to production. I stay hands-on: I write the code, build the robots, and deploy
-              them myself.
+              I build AI systems that hold up in production, in software and in the physical world. My background
+              spans MLOps, ML research, data infrastructure, and robotics, across organizations including HUGE, VASI
+              Systems, Cognizant, the Canadian Red Cross, and The FMN Group. I stay hands-on: I write the code, train
+              the models, and deploy them myself.
             </p>
             <ul className="about-strip__facts">
               {ABOUT_FACTS.map((f) => <li key={f.k}><span>{f.k}</span>{f.v}</li>)}
@@ -103,8 +103,8 @@ function Mission() {
   return (
     <section id="mission" className="mission">
       <div className="wrap">
-        <Marker num="02">The mission</Marker>
-        <h2 className="mission__title">Map. Understand. Act.</h2>
+        <Marker num="02">What I do</Marker>
+        <h2 className="mission__title">AI. Data. Robotics.</h2>
         <p className="mission__body">{MISSION.body}</p>
         <ol className="mission__stages">
           {MISSION.stages.map((st) => (
@@ -187,7 +187,7 @@ function Work() {
     <section id="work" className="section section--tint">
       <div className="wrap">
         <Marker num="03">Selected systems</Marker>
-        <h2 className="section__title">The systems behind the mission.</h2>
+        <h2 className="section__title">Systems I've built.</h2>
         <div className="features">
           {FEATURED.map((p, i) => <Featured key={p.id} p={p} n={i + 1} />)}
         </div>
@@ -206,16 +206,16 @@ function Partner() {
     <section id="partner" className="partner">
       <HeroScan />
       <div className="wrap">
-        <Marker num="07">Partner with me</Marker>
+        <Marker num="07">Work with me</Marker>
         <div className="partner__intro">
-          <h2 className="section__title">Let's put robots to work where they matter.</h2>
+          <h2 className="section__title">Available for freelance and contract work.</h2>
           <p>
-            I'm looking for people who want to build this with me: the facilities that need it, the companies whose
-            hardware can run it, and the researchers pushing what's possible.
+            I take on freelance projects, contract roles, and consulting engagements. If you need an engineer who can
+            take an AI, data, or robotics problem from idea to production, let's talk.
           </p>
         </div>
         <ul className="partners">
-          {PARTNERS.map((pt, i) => (
+          {SERVICES.map((pt, i) => (
             <li key={pt.who}>
               <span className="partners__num">{pad(i + 1)}</span>
               <h3>{pt.who}</h3>
@@ -224,14 +224,6 @@ function Partner() {
             </li>
           ))}
         </ul>
-        <div className="backers">
-          <span>VASI is supported by</span>
-          {BACKERS.map((b) => (
-            <span key={b.name} className="backers__tile">
-              <img src={b.src} alt={b.name} loading="lazy" decoding="async" />
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -302,18 +294,13 @@ function Contact() {
     <section id="contact" className="contact">
       <div className="wrap">
         <Marker num="08">Contact</Marker>
-        <p className="contact__lead">Building something with robots or AI? Let's talk.</p>
-        <p className="contact__label">Work, partnerships &amp; VASI</p>
-        <a href={`mailto:${LINKS.vasiEmail}`} className="contact__email">{LINKS.vasiEmail}</a>
-        <p className="contact__label contact__label--alt">
-          Personal, speaking &amp; research{" "}
-          <a href={`mailto:${LINKS.email}`} className="link">{LINKS.email}</a>
-        </p>
+        <p className="contact__lead">Have a project or role in AI, data, or robotics? Let's talk.</p>
+        <p className="contact__label">Freelance, contract, consulting &amp; collaborations</p>
+        <a href={`mailto:${LINKS.email}`} className="contact__email">{LINKS.email}</a>
         <div className="contact__links">
           <External href={LINKS.linkedin}>LinkedIn</External>
           <External href={LINKS.github}>GitHub</External>
           <External href={LINKS.huggingface}>Hugging Face</External>
-          <External href="https://vasi.ca">VASI Systems</External>
         </div>
       </div>
     </section>
@@ -346,8 +333,8 @@ export const ROUTES = [
   {
     url: "/about/",
     head: {
-      title: "About Lawrence Okolo · ML Engineer & Co-founder of VASI",
-      description: "Lawrence Okolo: Lead AI Engineer at HUGE and co-founder of VASI Systems. Career, robotics work, talks, healthcare training, and how to work together.",
+      title: "About Lawrence Okolo · AI & Machine Learning Engineer",
+      description: "Lawrence Okolo: AI and machine learning engineer across LLM systems, data engineering, and robotics. Career, projects, talks, and availability for freelance and contract work.",
     },
   },
   ...POSTS.map((p) => ({ url: `/notes/${p.slug}/`, head: { title: `${p.title} · Lawrence Okolo`, description: p.description } })),
@@ -369,7 +356,7 @@ export default function App() {
       </main>
       <footer className="footer wrap">
         <span>© {new Date().getFullYear()} Lawrence Okolo</span>
-        <span>Making indoor spaces understandable to AI · Vancouver, BC</span>
+        <span>AI · Machine Learning · Data · Robotics · Vancouver, BC</span>
       </footer>
     </>
   );
