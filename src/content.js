@@ -223,7 +223,7 @@ export const MISSION = {
   ],
 };
 
-/** Web3Forms access key, injected at build time: .env.local locally, the WEB3FORMS_KEY repo secret in CI. */
+/** Web3Forms access key, injected at build time: .env.local locally, the WEBFORM repo secret in CI. */
 export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 /** Who I want to work with; each card's button preselects it in the partner form. */
