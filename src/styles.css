@@ -1956,3 +1956,48 @@ button.partners__cta {
   position: absolute;
   left: -9999px;
 }
+
+/* One shade for the photo grids: rust tint matching the mission links, full colour on hover */
+.arch__tile img,
+.ncards__art img {
+  filter: grayscale(1) contrast(1.1) brightness(0.95);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.ncards__art {
+  position: relative;
+}
+.arch__tile::after,
+.ncards__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #b4532a;
+  mix-blend-mode: color;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.arch__body {
+  z-index: 1;
+}
+.arch__tile:hover img,
+.ncards a:hover .ncards__art img {
+  filter: none;
+}
+.arch__tile:hover::after,
+.ncards a:hover .ncards__art::after {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch__tile img, .ncards__art img, .arch__tile::after, .ncards__art::after { transition: none; }
+}
+
+/* Field notes use the warm film tone instead of rust */
+.ncards__art img {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+}
+.ncards__art::after {
+  background: #efe2c8;
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
