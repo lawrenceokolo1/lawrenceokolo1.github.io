@@ -199,7 +199,7 @@ export default function About() {
             partnerships, and VASI, email{" "}
             <a href={`mailto:${LINKS.vasiEmail}`}>{LINKS.vasiEmail}</a>. For speaking, research, and anything
             personal, use <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>. Or see{" "}
-            <a href="/#partner">how we can work together</a>.
+            <a href="/#partner">get in touch</a>.
           </p>
         </div>
       </div>

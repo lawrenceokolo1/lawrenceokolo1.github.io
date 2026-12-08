@@ -189,8 +189,8 @@ export const STACK = [
 
 /** Dated field notes, newest first, drawn from LinkedIn posts. */
 export const NOTES = [
-  { date: "Oct 2026", slug: "physical-ai-workshop-microbot", title: "VASI Microbot at the Vancouver Physical AI Workshop", img: "/img/microbot-workshop.webp" },
-  { date: "May 2026", slug: "classical-navigation-to-reinforcement-learning", title: "From classical navigation to reinforcement learning", img: "/img/life/whiteboard.webp" },
+  { date: "Oct 2026", slug: "physical-ai-workshop-microbot", title: "VASI Microbot at the Vancouver Physical AI Workshop", img: "/img/life/microbot-closeup.webp", pos: "center 48%" },
+  { date: "May 2026", slug: "classical-navigation-to-reinforcement-learning", title: "From classical navigation to reinforcement learning", img: "/img/life/amr-navigation.webp" },
   { date: "Apr 2026", slug: "cosmos-reason-jetson-orin-nano", title: "Cosmos Reason 2B on an 8 GB Jetson", img: "/img/life/vlm-jetson.webp" },
   { date: "Mar 2026", slug: "vancouver-ai-meetup-agenticros", title: "Live robot demo opening BC + AI Meetup #27", img: "/img/agenticros-talk.webp" },
 ];
@@ -226,33 +226,13 @@ export const MISSION = {
 /** Web3Forms access key, injected at build time: .env.local locally, the WEBFORM repo secret in CI. */
 export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
 
-/** Who I want to work with; each card's button preselects it in the partner form. */
+/** Options for the contact form's "I am" field. */
 export const PARTNERS = [
-  {
-    who: "Hospitals & health authorities",
-    body: "Autonomous logistics and indoor wayfinding for your facility, built on a live map of your building.",
-    cta: "Talk about your facility",
-  },
-  {
-    who: "Robotics & hardware companies",
-    body: "Bring your robots onto VASI's spatial platform, or connect ROS 2 fleets to AI agents through AgenticROS.",
-    cta: "Explore an integration",
-  },
-  {
-    who: "Research & academia",
-    body: "Collaborate on reinforcement learning, spatial AI, and vision-language models running on edge hardware.",
-    cta: "Propose a collaboration",
-  },
-  {
-    who: "Investors & programs",
-    body: "VASI is part of the Google for Startups Cloud Program and NVIDIA Inception. Happy to share where we're headed.",
-    cta: "Start a conversation",
-  },
-  {
-    who: "Events & communities",
-    body: "Talks and live robot demos on agentic AI, ROS 2, and physical AI, like the BC + AI meetup opener.",
-    cta: "Invite me to speak",
-  },
+  { who: "Hospitals & health authorities" },
+  { who: "Robotics & hardware companies" },
+  { who: "Research & academia" },
+  { who: "Investors & programs" },
+  { who: "Events & communities" },
 ];
 
 export const BACKERS = [

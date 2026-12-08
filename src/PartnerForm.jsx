@@ -5,7 +5,7 @@ import { LINKS, PARTNERS, WEB3FORMS_KEY } from "./content.js";
  * GitHub Pages has no form backend, so submissions go through Web3Forms, which emails them to the
  * address the access key was created with. `botcheck` is Web3Forms' honeypot field.
  */
-export default function PartnerForm({ interest, onInterest }) {
+export default function PartnerForm() {
   const [status, setStatus] = useState("idle");
 
   const onSubmit = (e) => {
@@ -43,7 +43,7 @@ export default function PartnerForm({ interest, onInterest }) {
       </label>
       <label>
         I am*
-        <select name="interest" required value={interest} onChange={(e) => onInterest(e.target.value)}>
+        <select name="interest" required defaultValue="">
           <option value="" disabled>Choose one</option>
           {PARTNERS.map((p) => <option key={p.who}>{p.who}</option>)}
         </select>

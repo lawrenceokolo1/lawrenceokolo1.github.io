@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Bot, Cpu, Eye, Map, Route as RouteIcon } from "lucide-react";
 import { Route, Routes } from "react-router-dom";
 import About from "./About.jsx";
@@ -9,7 +8,7 @@ import PartnerForm from "./PartnerForm.jsx";
 import Post, { NotFound, NotesIndex } from "./Post.jsx";
 import { POSTS } from "./posts.jsx";
 import {
-  ABOUT_FACTS, ARCHITECTURE, BACKERS, EDUCATION, EXPERIENCE, LIFE, LINKS, MISSION, NAV, NOTES, PARTNERS, PROJECTS, STACK,
+  ABOUT_FACTS, ARCHITECTURE, BACKERS, EDUCATION, EXPERIENCE, LIFE, LINKS, MISSION, NAV, NOTES, PROJECTS, STACK,
 } from "./content.js";
 
 const ICONS = { bot: Bot, cpu: Cpu, eye: Eye, map: Map, route: RouteIcon };
@@ -49,7 +48,7 @@ function Nav() {
         {NAV.map(({ label, href }) => (
           <a key={href} href={href} className={`nav__link ${label === "About" ? "nav__link--keep" : ""}`}>{label}</a>
         ))}
-        <a href="/#partner" className="nav__cta">Work with me</a>
+        <a href="/#partner" className="nav__cta">Get in touch</a>
       </nav>
     </header>
   );
@@ -70,7 +69,7 @@ function Hero() {
           I build the spatial intelligence and robots that let autonomous systems work inside hospitals.
         </p>
         <div className="hero__actions">
-          <a href="#partner" className="btn">Partner with me</a>
+          <a href="#partner" className="btn">Get in touch</a>
           <a href="#work" className="btn btn--ghost">See the work</a>
         </div>
       </div>
@@ -237,34 +236,15 @@ function Work() {
 }
 
 function Partner() {
-  const [interest, setInterest] = useState("");
-  const choose = (who) => {
-    setInterest(who);
-    document.getElementById("partner-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
   return (
     <section id="partner" className="partner">
       <HeroScan />
       <div className="wrap">
-        <Marker num="08">Partner with me</Marker>
+        <Marker num="08">Get in touch</Marker>
         <div className="partner__intro">
           <h2 className="section__title">Let's put robots to work where they matter.</h2>
-          <p>
-            I'm looking for people who want to build this with me: the facilities that need it, the companies whose
-            hardware can run it, and the researchers pushing what's possible.
-          </p>
         </div>
-        <ul className="partners">
-          {PARTNERS.map((pt, i) => (
-            <li key={pt.who}>
-              <span className="partners__num">{pad(i + 1)}</span>
-              <h3>{pt.who}</h3>
-              <p>{pt.body}</p>
-              <button type="button" onClick={() => choose(pt.who)} className="partners__cta">{pt.cta} <Arrow /></button>
-            </li>
-          ))}
-        </ul>
-        <PartnerForm interest={interest} onInterest={setInterest} />
+        <PartnerForm />
         <div className="backers">
           <span>VASI is supported by</span>
           {BACKERS.map((b) => (
@@ -293,7 +273,7 @@ function Notes() {
               <a href={`/notes/${n.slug}/`}>
                 <span className="ncards__art">
                   {n.img
-                    ? <img src={n.img} alt="" loading="lazy" decoding="async" />
+                    ? <img src={n.img} alt="" loading="lazy" decoding="async" style={n.pos && { objectPosition: n.pos }} />
                     : <Icon name={n.icon} size={44} />}
                 </span>
                 <time>{n.date}</time>

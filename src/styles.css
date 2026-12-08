@@ -706,68 +706,6 @@ summary:focus-visible {
   color: rgba(255, 255, 255, 0.72);
 }
 
-.partners {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--night-line);
-  border-left: 1px solid var(--night-line);
-}
-
-.partners li {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 24px;
-  border-right: 1px solid var(--night-line);
-  border-bottom: 1px solid var(--night-line);
-  transition: background-color 0.2s ease;
-}
-
-.partners li:hover {
-  background: rgba(134, 227, 195, 0.05);
-}
-
-.partners__num {
-  margin-bottom: 40px;
-  font: 500 12px var(--mono);
-  color: var(--mint);
-}
-
-.partners h3 {
-  margin-bottom: 12px;
-  font-size: 22px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.partners p {
-  margin: 0 0 28px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.66);
-}
-
-.partners__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  margin-top: auto;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--mint);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(134, 227, 195, 0.4);
-  padding-bottom: 2px;
-}
-
-.partners__cta:hover {
-  color: var(--white);
-  border-color: var(--white);
-}
-
 .backers {
   display: flex;
   flex-wrap: wrap;
@@ -970,7 +908,7 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scan__route { animation: none; stroke-dashoffset: 0; }
-  .btn, .partners li { transition: none; }
+  .btn { transition: none; }
 }
 
 /* ── Tablet ── */
@@ -1746,14 +1684,6 @@ summary:focus-visible {
   font: 300 clamp(1.5rem, 3vw, 2rem)/1.3 var(--display);
   color: var(--white);
 }
-button.partners__cta {
-  font-family: inherit;
-  background: none;
-  border-top: 0;
-  border-left: 0;
-  border-right: 0;
-  cursor: pointer;
-}
 @media (max-width: 720px) {
   .pform {
     grid-template-columns: 1fr;
@@ -2000,4 +1930,10 @@ button.partners__cta {
   background: #efe2c8;
   mix-blend-mode: multiply;
   opacity: 1;
+}
+
+/* Pin note images to their frame so portrait photos crop instead of overflowing */
+.ncards__art img {
+  position: absolute;
+  inset: 0;
 }
