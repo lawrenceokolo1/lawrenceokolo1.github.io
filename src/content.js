@@ -15,7 +15,7 @@ export const NAV = [
 
 /** Quick facts in the homepage About strip. */
 export const ABOUT_FACTS = [
-  { k: "Now", v: "Lead AI Engineer, HUGE · Co-founder, VASI Systems" },
+  { k: "Now", v: "Robotics & AI engineering, VASI Systems · Lead AI Engineer, hardware startup" },
   { k: "Focus", v: "Robotics, spatial AI, edge AI on NVIDIA Jetson, AI agents for ROS 2" },
   { k: "Education", v: "Master's, Applied Machine Intelligence, Northeastern University" },
   { k: "Healthcare", v: "PHSA LearningHub: privacy & cybersecurity, OH&S, partner engagement" },
@@ -85,24 +85,6 @@ export const PROJECTS = [
     ],
   },
   {
-    id: "fery",
-    line: "Production AI assistant for Canadian ferry schedules, in plain language.",
-    kicker: "LLM · Production AI",
-    title: "Fery",
-    summary:
-      "A production AI assistant that answers plain-language questions about Canadian ferry routes and sailings against structured schedule data. No login, no signup wall.",
-    points: [
-      "Multi-model stack: retrieval, self-evaluation, and response generation",
-      "Launched on Quebec, one of Canada's most complex ferry networks",
-      "The same language layer powers robot-to-staff communication at VASI",
-    ],
-    stack: ["TypeScript", "LLMs", "RAG", "Evaluation"],
-    links: [
-      { label: "fery.ca", href: "https://fery.ca" },
-      { label: "How it works", href: "https://vasi.ca/blog/fery-and-the-robot" },
-    ],
-  },
-  {
     id: "vit-faiss",
     line: "Visual product search over ~148k products with ViT + FAISS.",
     kicker: "Computer vision · MLOps",
@@ -161,12 +143,12 @@ export const EXPERIENCE = [
   {
     period: "2025 – Now",
     org: "VASI Systems",
-    role: "Health Robotics R&D",
-    body: "Building the robots, the spatial platform, and the AI stack behind VASI: hospital mapping, route planning, and natural-language interaction with staff. Leading the move from a classical navigation stack to reinforcement learning, working across Unitree and AgiBot quadrupeds and our own custom robots, including the VASI Microbot built in our Vancouver lab.",
+    role: "Robotics & AI Engineering",
+    body: "Own VASI's technical strategy and architecture end to end: the spatial platform, perception and autonomy, the agent and language layers, and the robot hardware. Set the direction to move autonomy from a classical navigation stack to reinforcement learning, and to run vision-language models on the robot rather than in the cloud. Still hands-on across Unitree and AgiBot quadrupeds and our own custom robots, including the VASI Microbot built in our Vancouver lab.",
   },
   {
     period: "2025 – Now",
-    org: "HUGE",
+    org: "Hardware startup",
     role: "Lead AI Engineer",
     body: "Leading AI engineering across robotics and applied AI, from model development to deployment infrastructure.",
   },
@@ -259,44 +241,73 @@ export const MISSION = {
   ],
 };
 
-/** VASI business goes to the company inbox; everything else to the personal one. */
-const mail = (subject, to = LINKS.email) => `mailto:${to}?subject=${encodeURIComponent(subject)}`;
-
-/** Who I want to work with; each opens an email with the subject filled in. */
+/** Who I want to work with; each card's button preselects it in the partner form. */
 export const PARTNERS = [
   {
     who: "Hospitals & health authorities",
     body: "Autonomous logistics and indoor wayfinding for your facility, built on a live map of your building.",
     cta: "Talk about your facility",
-    href: mail("Hospital partnership", LINKS.vasiEmail),
   },
   {
     who: "Robotics & hardware companies",
     body: "Bring your robots onto VASI's spatial platform, or connect ROS 2 fleets to AI agents through AgenticROS.",
     cta: "Explore an integration",
-    href: mail("Robotics integration", LINKS.vasiEmail),
   },
   {
     who: "Research & academia",
     body: "Collaborate on reinforcement learning, spatial AI, and vision-language models running on edge hardware.",
     cta: "Propose a collaboration",
-    href: mail("Research collaboration"),
   },
   {
     who: "Investors & programs",
     body: "VASI is part of the Google for Startups Cloud Program and NVIDIA Inception. Happy to share where we're headed.",
     cta: "Start a conversation",
-    href: mail("VASI investment conversation", LINKS.vasiEmail),
   },
   {
     who: "Events & communities",
     body: "Talks and live robot demos on agentic AI, ROS 2, and physical AI, like the BC + AI meetup opener.",
     cta: "Invite me to speak",
-    href: mail("Speaking invitation"),
   },
 ];
 
 export const BACKERS = [
   { name: "Google for Startups Cloud Program", src: "/img/backer-google.webp" },
   { name: "NVIDIA Inception Program", src: "/img/backer-nvidia.webp" },
+];
+
+/**
+ * The VASI stack, layer by layer, with the architectural call made at each layer and why.
+ * Rendered as the homepage "Architecture" section.
+ */
+export const ARCHITECTURE = [
+  {
+    layer: "Spatial",
+    what: "Floor plans become a live, routable graph of every room, corridor, lift, door, and access rule.",
+    decision: "One shared building model for robots, wayfinding, and analytics, instead of a separate SLAM map per robot. Mapping a new building becomes a data problem, not a site visit.",
+    href: "#vasi",
+  },
+  {
+    layer: "Perception & reasoning",
+    what: "Vision-language models that let a robot interpret what it sees in a corridor.",
+    decision: "Inference runs on the robot, on NVIDIA Jetson, not in the cloud. Hospital networks often won't let camera frames leave the building, and a robot can't wait on a round trip to decide.",
+    href: "/notes/cosmos-reason-jetson-orin-nano/",
+  },
+  {
+    layer: "Autonomy",
+    what: "How the robot moves: localization, planning, and control across quadrupeds and custom platforms.",
+    decision: "Moving from a hand-tuned classical navigation stack to reinforcement learning, so policies carry over to a new hospital or a new robot body without being rebuilt.",
+    href: "/notes/classical-navigation-to-reinforcement-learning/",
+  },
+  {
+    layer: "Agent interface",
+    what: "AgenticROS: natural-language control of ROS 2 robots from Claude, Gemini, or OpenClaw.",
+    decision: "Agent-agnostic and transport-agnostic (rosbridge, Zenoh, WebRTC) by design, so customers use the AI tools they already trust and the robots they already own. Open source to earn that trust.",
+    href: "#agenticros",
+  },
+  {
+    layer: "Hardware & iteration",
+    what: "Unitree and AgiBot quadrupeds, plus robots built in-house.",
+    decision: "The VASI Microbot is a deliberately small, cheap testbed. New perception models and navigation ideas get tried there in hours, not on a full-size robot in days.",
+    href: "#microbot",
+  },
 ];

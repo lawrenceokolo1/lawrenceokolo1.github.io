@@ -28,7 +28,7 @@ export default function Post() {
           {newer ? <a href={`/notes/${newer.slug}/`} className="page__pager--next"><span>Newer</span>{newer.title}</a> : <span />}
         </nav>
         <p className="page__byline">
-          Written by <a href="/about/">Lawrence Okolo</a>, machine learning engineer and co-founder of VASI Systems.
+          Written by <a href="/about/">Lawrence Okolo</a>, robotics and AI engineer at VASI Systems.
         </p>
       </div>
     </article>

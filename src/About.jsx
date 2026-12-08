@@ -10,6 +10,11 @@ const CERTS = [
 
 const TALKS = [
   {
+    when: "Dec 2026",
+    what: "FIRST Tech Challenge qualifier, British Columbia",
+    detail: "Volunteer judge for the Control Award: evaluated each team's software stack and robot control pipeline, and selected the winning team.",
+  },
+  {
     when: "Oct 2026",
     what: "Vancouver Physical AI Workshop, hosted by Voxel51",
     detail: "Live demo of the VASI Microbot.",
@@ -38,13 +43,13 @@ export default function About() {
       <div className="wrap page__wrap">
         <BackLink />
         <p className="page__meta"><a href="/">Lawrence Okolo</a><span>About</span></p>
-        <h1 className="page__title">Engineer by trade. Founder by choice.</h1>
+        <h1 className="page__title">Engineer across the whole stack.</h1>
 
         <div className="about__intro">
           <div className="prose">
             <p className="prose__lead">
-              I&apos;m Lawrence Okolo. I build AI that works in the physical world. I co-founded VASI Systems, where I
-              lead health robotics R&amp;D for autonomous robots in hospitals, and I&apos;m Lead AI Engineer at HUGE.
+              I build AI that works in the physical world. At VASI Systems I engineer autonomous robots for
+              hospitals, and I&apos;m Lead AI Engineer at a hardware startup.
             </p>
             <p>
               I write the code, wire the robots, train the models, and deploy them in front of real users. I build
@@ -78,11 +83,11 @@ export default function About() {
           </p>
 
           <h2>What I do now</h2>
-          <h3>VASI Systems: co-founder, health robotics R&amp;D</h3>
+          <h3>VASI Systems: robotics &amp; AI engineering</h3>
           <p>
             Hospitals are short-staffed, and nurses lose a large part of every shift moving supplies, medication, and
             equipment instead of caring for patients. Robots can take that work on, but only when they understand the
-            building. At <Ext href="https://vasi.ca">VASI</Ext> I lead the engineering that makes that possible:
+            building. At <Ext href="https://vasi.ca">VASI</Ext> I build the technology that makes that possible:
           </p>
           <ul>
             <li>
@@ -99,11 +104,6 @@ export default function About() {
               <a href="/notes/classical-navigation-to-reinforcement-learning/">reinforcement learning</a>, and running
               vision-language models <a href="/notes/cosmos-reason-jetson-orin-nano/">on the robot itself</a>.
             </li>
-            <li>
-              <strong>The language layer</strong>: I built <Ext href="https://fery.ca">Fery</Ext>, a production AI
-              assistant for Canadian ferry schedules, to prove the same stack our robots use to talk with hospital
-              staff.
-            </li>
           </ul>
           <p>
             NVIDIA and Google back VASI through the NVIDIA Inception program and the Google for Startups Cloud
@@ -113,9 +113,9 @@ export default function About() {
             {BACKERS.map((b) => <img key={b.name} src={b.src} alt={b.name} loading="lazy" decoding="async" />)}
           </div>
 
-          <h3>HUGE: Lead AI Engineer</h3>
+          <h3>Hardware startup: Lead AI Engineer</h3>
           <p>
-            I lead AI engineering at HUGE across robotics and applied AI, from model development to the infrastructure
+            I lead AI engineering at a hardware startup across robotics and applied AI, from model development to the infrastructure
             that ships it.
           </p>
 
