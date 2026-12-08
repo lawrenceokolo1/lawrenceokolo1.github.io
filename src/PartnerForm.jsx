@@ -1,21 +1,24 @@
 import { useState } from "react";
-import { LINKS, PARTNERS } from "./content.js";
+import { LINKS, PARTNERS, WEB3FORMS_KEY } from "./content.js";
 
-const encode = (form) => new URLSearchParams(new FormData(form)).toString();
-
-/** Posts to Netlify Forms; the matching hidden form lives in index.html so Netlify detects it at deploy. */
+/**
+ * GitHub Pages has no form backend, so submissions go through Web3Forms, which emails them to the
+ * address the access key was created with. `botcheck` is Web3Forms' honeypot field.
+ */
 export default function PartnerForm({ interest, onInterest }) {
   const [status, setStatus] = useState("idle");
 
   const onSubmit = (e) => {
     e.preventDefault();
     setStatus("sending");
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encode(e.currentTarget),
-    })
-      .then((res) => setStatus(res.ok ? "sent" : "error"))
+    // Plain FormData, as in Web3Forms' own snippet: a JSON body triggers a CORS preflight that the API rejects.
+    const body = new FormData(e.currentTarget);
+    body.append("access_key", WEB3FORMS_KEY);
+    body.append("subject", `lawrenceokolo.com: ${body.get("interest")} enquiry from ${body.get("name")}`);
+    body.append("from_name", "lawrenceokolo.com");
+    fetch("https://api.web3forms.com/submit", { method: "POST", body })
+      .then((res) => res.json())
+      .then((res) => setStatus(res.success ? "sent" : "error"))
       .catch(() => setStatus("error"));
   };
 
@@ -24,18 +27,8 @@ export default function PartnerForm({ interest, onInterest }) {
   }
 
   return (
-    <form
-      id="partner-form"
-      name="partner"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      className="pform"
-      onSubmit={onSubmit}
-    >
-      <input type="hidden" name="form-name" value="partner" />
-      <input type="hidden" name="subject" value="New partner enquiry from lawrenceokolo.com (%{submissionId})" />
-      <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+    <form id="partner-form" className="pform" onSubmit={onSubmit}>
+      <input type="checkbox" name="botcheck" className="pform__trap" tabIndex={-1} autoComplete="off" />
       <label>
         Name*
         <input name="name" required placeholder="Your name" autoComplete="name" />

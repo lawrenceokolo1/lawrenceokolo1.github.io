@@ -32,7 +32,7 @@ export const PROJECTS = [
     kicker: "Robotics · Spatial AI",
     title: "VASI spatial platform",
     summary:
-      "Turns hospital floor plans into a live model of the building, every room, corridor, lift, and door, so autonomous robots and people can navigate it. The foundation for VASI's hospital robots.",
+      "Hospital floor plans turned into a live, routable map for robots and people.",
     points: [
       "Floor plans to a routable building model, no manual scanning",
       "One map shared by robots, wayfinding, and building insight",
@@ -44,6 +44,8 @@ export const PROJECTS = [
       { label: "vasi.ca", href: "https://vasi.ca" },
     ],
     visual: "/img/vasi-map.webp",
+    video: { webm: "/video/spatial.webm", mp4: "/video/spatial.mp4", poster: "/img/life/spatial-poster.webp" },
+    caption: "The live 3D wayfinding map, routing between hospital rooms",
   },
   {
     id: "agenticros",
@@ -51,7 +53,7 @@ export const PROJECTS = [
     kicker: "Robotics · LLM agents",
     title: "AgenticROS",
     summary:
-      "An agent-agnostic interface layer that lets you control and query ROS 2 robots in natural language from Claude Code, Claude desktop, Gemini CLI, or OpenClaw.",
+      "Control ROS 2 robots in plain language from Claude, Gemini, or OpenClaw.",
     points: [
       "Platform-agnostic core over rosbridge, Zenoh, local, and WebRTC transports",
       "MCP server for Claude, function calling for Gemini, plugin for OpenClaw",
@@ -144,31 +146,31 @@ export const EXPERIENCE = [
     period: "2025 – Now",
     org: "VASI Systems",
     role: "Robotics & AI Engineering",
-    body: "Own VASI's technical strategy and architecture end to end: the spatial platform, perception and autonomy, the agent and language layers, and the robot hardware. Set the direction to move autonomy from a classical navigation stack to reinforcement learning, and to run vision-language models on the robot rather than in the cloud. Still hands-on across Unitree and AgiBot quadrupeds and our own custom robots, including the VASI Microbot built in our Vancouver lab.",
+    body: "Spatial platform, autonomy, and robots for hospital logistics.",
   },
   {
     period: "2025 – Now",
     org: "Hardware startup",
     role: "Lead AI Engineer",
-    body: "Leading AI engineering across robotics and applied AI, from model development to deployment infrastructure.",
+    body: "AI engineering, from model development to deployment.",
   },
   {
     period: "2024",
     org: "Canadian Red Cross",
     role: "Database Specialist",
-    body: "Data infrastructure and quality standards for humanitarian operations across Canada.",
+    body: "Data infrastructure for humanitarian operations.",
   },
   {
     period: "2022 – 2024",
     org: "Cognizant",
     role: "Machine Learning Researcher",
-    body: "Applied ML research across deep learning, statistical modelling, and ML systems design in 13+ technical domains.",
+    body: "Applied ML research across 13+ domains.",
   },
   {
     period: "2018 – 2021",
     org: "The FMN Group",
     role: "MLOps Engineer",
-    body: "Built and ran production ML infrastructure for nearly four years. Demand-forecasting models across multiple regions cut inventory costs by 12%.",
+    body: "Production ML. Forecasting cut inventory costs 12%.",
   },
 ];
 
@@ -178,42 +180,19 @@ export const EDUCATION = {
 };
 
 export const STACK = [
-  { cat: "Robots & platforms", items: ["Unitree quadrupeds", "AgiBot quadrupeds", "Custom robots (VASI Microbot)", "AMD Ryzen", "ROS 2"] },
-  { cat: "NVIDIA", items: ["Jetson platform", "Isaac ROS", "Isaac Sim", "Cosmos", "TensorRT", "CUDA"] },
-  { cat: "Robotics software", items: ["SLAM & localization", "Multi-sensor fusion", "Path planning & obstacle avoidance", "Reinforcement learning", "Model predictive control", "Fleet management & task dispatch", "Zenoh"] },
-  { cat: "Deployment & field ops", items: ["Robot commissioning", "Sensor calibration (LiDAR, RGB-D, IMU)", "Site mapping", "Routes & safety zones", "Elevator & door integration", "Charging docks", "Runbooks"] },
-  { cat: "Hardware", items: ["Embedded firmware (C++)", "PCB design", "Hardware controllers", "Electromechanical systems", "Hardware-software integration"] },
-  { cat: "AI & agents", items: ["PyTorch", "Hugging Face", "ViT & CLIP", "VLMs", "RAG", "MCP", "FAISS", "On-device inference"] },
-  { cat: "Software & infra", items: ["Python", "C++", "FastAPI", "Docker", "GitHub Actions", "PyTest", "Linux & networking", "Kafka", "Redis", "Prometheus & Grafana", "MLflow"] },
-  { cat: "Data & geo", items: ["SQL", "Pandas", "Spark", "Earth Engine", "GeoPandas"] },
+  { cat: "Robotics", items: ["ROS 2", "Unitree", "AgiBot", "SLAM", "Reinforcement learning", "MPC", "Zenoh"] },
+  { cat: "NVIDIA & edge", items: ["Jetson", "Isaac ROS", "Isaac Sim", "Cosmos", "TensorRT", "CUDA"] },
+  { cat: "AI", items: ["PyTorch", "Hugging Face", "VLMs", "RAG", "MCP", "FAISS"] },
+  { cat: "Software & data", items: ["Python", "C++", "FastAPI", "Docker", "Kafka", "Redis", "SQL", "Spark"] },
+  { cat: "Hardware", items: ["Embedded C++", "PCB design", "LiDAR & IMU calibration"] },
 ];
 
 /** Dated field notes, newest first, drawn from LinkedIn posts. */
 export const NOTES = [
-  {
-    date: "Oct 2026",
-    slug: "physical-ai-workshop-microbot",
-    title: "Took the VASI Microbot to the Vancouver Physical AI Workshop",
-    body: "Demoed our in-house robot at the workshop hosted by Voxel51: a small machine standing in for a much bigger system.",
-  },
-  {
-    date: "May 2026",
-    slug: "classical-navigation-to-reinforcement-learning",
-    title: "Moved VASI's autonomy from classical navigation to reinforcement learning",
-    body: "Stepping back from the navigation stack that got us here, and investing in RL training, policy evaluation, and production integration.",
-  },
-  {
-    date: "Apr 2026",
-    slug: "cosmos-reason-jetson-orin-nano",
-    title: "Ran NVIDIA Cosmos Reason 2B on an 8 GB Jetson Orin Nano Super",
-    body: "Got a vision-language reasoning model launching cleanly on a memory-constrained edge device by stopping the desktop, disabling swap, and flushing the OS cache first.",
-  },
-  {
-    date: "Mar 2026",
-    slug: "vancouver-ai-meetup-agenticros",
-    title: "Opened Vancouver AI Meetup #27 with a live robot demo",
-    body: "On stage at the H.R. MacMillan Space Centre for BC + AI, showing OpenClaw agents controlling a real autonomous robot through AgenticROS.",
-  },
+  { date: "Oct 2026", slug: "physical-ai-workshop-microbot", title: "VASI Microbot at the Vancouver Physical AI Workshop", img: "/img/microbot-workshop.webp" },
+  { date: "May 2026", slug: "classical-navigation-to-reinforcement-learning", title: "From classical navigation to reinforcement learning", img: "/img/life/whiteboard.webp" },
+  { date: "Apr 2026", slug: "cosmos-reason-jetson-orin-nano", title: "Cosmos Reason 2B on an 8 GB Jetson", img: "/img/life/vlm-jetson.webp" },
+  { date: "Mar 2026", slug: "vancouver-ai-meetup-agenticros", title: "Live robot demo opening BC + AI Meetup #27", img: "/img/agenticros-talk.webp" },
 ];
 
 export const MISSION = {
@@ -223,23 +202,29 @@ export const MISSION = {
     {
       num: "01",
       title: "Map",
+      img: "/img/life/floorplan-sketch.webp",
       body: "Turn a building's floor plans into a live, routable model: every room, corridor, lift, door, and access rule.",
       proof: { label: "VASI spatial platform", href: "#vasi" },
     },
     {
       num: "02",
       title: "Understand",
+      img: "/img/life/bim-levels.webp",
       body: "Give machines reasoning about the space: vision-language models on edge hardware and policies learned through reinforcement learning.",
       proof: { label: "Field notes", href: "#notes" },
     },
     {
       num: "03",
       title: "Act",
+      img: "/img/life/wayfinding-kiosk.webp",
       body: "Robots and agents that move through the building, take requests in plain language, and report what they see.",
       proof: { label: "AgenticROS & Microbot", href: "#agenticros" },
     },
   ],
 };
+
+/** Web3Forms access key, injected at build time: .env.local locally, the WEB3FORMS_KEY repo secret in CI. */
+export const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 /** Who I want to work with; each card's button preselects it in the partner form. */
 export const PARTNERS = [
@@ -280,34 +265,16 @@ export const BACKERS = [
  * Rendered as the homepage "Architecture" section.
  */
 export const ARCHITECTURE = [
-  {
-    layer: "Spatial",
-    what: "Floor plans become a live, routable graph of every room, corridor, lift, door, and access rule.",
-    decision: "One shared building model for robots, wayfinding, and analytics, instead of a separate SLAM map per robot. Mapping a new building becomes a data problem, not a site visit.",
-    href: "#vasi",
-  },
-  {
-    layer: "Perception & reasoning",
-    what: "Vision-language models that let a robot interpret what it sees in a corridor.",
-    decision: "Inference runs on the robot, on NVIDIA Jetson, not in the cloud. Hospital networks often won't let camera frames leave the building, and a robot can't wait on a round trip to decide.",
-    href: "/notes/cosmos-reason-jetson-orin-nano/",
-  },
-  {
-    layer: "Autonomy",
-    what: "How the robot moves: localization, planning, and control across quadrupeds and custom platforms.",
-    decision: "Moving from a hand-tuned classical navigation stack to reinforcement learning, so policies carry over to a new hospital or a new robot body without being rebuilt.",
-    href: "/notes/classical-navigation-to-reinforcement-learning/",
-  },
-  {
-    layer: "Agent interface",
-    what: "AgenticROS: natural-language control of ROS 2 robots from Claude, Gemini, or OpenClaw.",
-    decision: "Agent-agnostic and transport-agnostic (rosbridge, Zenoh, WebRTC) by design, so customers use the AI tools they already trust and the robots they already own. Open source to earn that trust.",
-    href: "#agenticros",
-  },
-  {
-    layer: "Hardware & iteration",
-    what: "Unitree and AgiBot quadrupeds, plus robots built in-house.",
-    decision: "The VASI Microbot is a deliberately small, cheap testbed. New perception models and navigation ideas get tried there in hours, not on a full-size robot in days.",
-    href: "#microbot",
-  },
+  { layer: "Spatial", icon: "map", img: "/img/life/floorplan-graph.webp", call: "One shared building map, not a map per robot", href: "#vasi" },
+  { layer: "Perception", icon: "eye", img: "/img/life/microbot-camera.webp", call: "AI runs on the robot, not the cloud", href: "/notes/cosmos-reason-jetson-orin-nano/" },
+  { layer: "Autonomy", icon: "route", img: "/img/life/isaac-sim.webp", call: "Learned policies over hand-tuned navigation", href: "/notes/classical-navigation-to-reinforcement-learning/" },
+  { layer: "Agents", icon: "bot", img: "/img/life/stage-mic.webp", call: "Any AI agent can drive any ROS 2 robot", href: "#agenticros" },
+  { layer: "Hardware", icon: "cpu", img: "/img/life/vasi-robot.webp", call: "A small testbed robot: ideas tested in hours", href: "#microbot" },
+];
+
+/** Candid photos under the About intro, so visitors see the person before reaching out. */
+export const LIFE = [
+  { src: "/img/life/workshop-microbot.webp", caption: "Demoing the VASI Microbot · Physical AI Workshop, Oct 2026" },
+  { src: "/img/life/bcai-stage.webp", caption: "Opening BC + AI Meetup #27 · Mar 2026" },
+  { src: "/img/life/graduation.webp", caption: "Master's, Applied Machine Intelligence · Northeastern" },
 ];

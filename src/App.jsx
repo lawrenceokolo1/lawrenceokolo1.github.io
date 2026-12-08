@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Bot, Cpu, Eye, Map, Route as RouteIcon } from "lucide-react";
 import { Route, Routes } from "react-router-dom";
 import About from "./About.jsx";
 import HeroScan from "./HeroScan.jsx";
@@ -8,8 +9,14 @@ import PartnerForm from "./PartnerForm.jsx";
 import Post, { NotFound, NotesIndex } from "./Post.jsx";
 import { POSTS } from "./posts.jsx";
 import {
-  ABOUT_FACTS, ARCHITECTURE, BACKERS, EDUCATION, EXPERIENCE, LINKS, MISSION, NAV, NOTES, PARTNERS, PROJECTS, STACK,
+  ABOUT_FACTS, ARCHITECTURE, BACKERS, EDUCATION, EXPERIENCE, LIFE, LINKS, MISSION, NAV, NOTES, PARTNERS, PROJECTS, STACK,
 } from "./content.js";
+
+const ICONS = { bot: Bot, cpu: Cpu, eye: Eye, map: Map, route: RouteIcon };
+const Icon = ({ name, size = 22 }) => {
+  const C = ICONS[name];
+  return <C size={size} strokeWidth={1.6} aria-hidden />;
+};
 
 const FEATURED = PROJECTS.filter((p) => p.featured);
 const INDEX = PROJECTS.filter((p) => !p.featured);
@@ -95,6 +102,16 @@ function AboutIntro() {
             <a href="/about/" className="btn btn--dark">Read more</a>
           </div>
         </div>
+        <ul className="life">
+          {LIFE.map((l) => (
+            <li key={l.src}>
+              <figure>
+                <img src={l.src} alt={l.caption} loading="lazy" decoding="async" />
+                <figcaption>{l.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -110,6 +127,7 @@ function Mission() {
         <ol className="mission__stages">
           {MISSION.stages.map((st) => (
             <li key={st.num}>
+              <img className="mission__img" src={st.img} alt="" loading="lazy" decoding="async" />
               <span className="mission__num" aria-hidden>{st.num}</span>
               <h3>{st.title}</h3>
               <p>{st.body}</p>
@@ -127,22 +145,17 @@ function Architecture() {
     <section id="architecture" className="section">
       <div className="wrap">
         <Marker num="03">Architecture</Marker>
-        <h2 className="section__title">The stack, layer by layer, and the calls behind it.</h2>
-        <p className="mission__body">
-          Every layer of VASI&apos;s system is a trade-off. Here are the engineering decisions behind each one, and why.
-        </p>
+        <h2 className="section__title">The stack, and the call at each layer.</h2>
         <ol className="arch">
           {ARCHITECTURE.map((a, i) => (
             <li key={a.layer}>
-              <span className="arch__num">{pad(i + 1)}</span>
-              <h3>{a.layer}</h3>
-              <p className="arch__what">{a.what}</p>
-              <p className="arch__decision">
-                <strong>The call</strong>
-                {a.decision}
-                <br />
-                <a href={a.href} className="link">See the work</a>
-              </p>
+              <a href={a.href} className="arch__tile">
+                <img src={a.img} alt="" loading="lazy" decoding="async" />
+                <span className="arch__body">
+                  <span className="arch__tag"><Icon name={a.icon} size={16} />{pad(i + 1)} · {a.layer}</span>
+                  <span className="arch__call">{a.call}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ol>
@@ -161,31 +174,23 @@ function Featured({ p, n }) {
       </header>
       <div className="feature__grid">
         <figure className={`feature__visual ${p.photo ? "feature__visual--photo" : ""}`}>
-          <img src={p.visual} alt={p.title} loading="lazy" decoding="async" />
+          {p.video ? (
+            <video autoPlay muted loop playsInline preload="metadata" poster={p.video.poster} aria-label={p.title}>
+              <source src={p.video.webm} type="video/webm" />
+              <source src={p.video.mp4} type="video/mp4" />
+            </video>
+          ) : (
+            <img src={p.visual} alt={p.title} loading="lazy" decoding="async" />
+          )}
           {p.caption && <figcaption>{p.caption}</figcaption>}
         </figure>
-        <dl className="spec">
-          <div>
-            <dt>What</dt>
-            <dd>{p.summary}</dd>
+        <div className="feature__info">
+          <p className="feature__summary">{p.summary}</p>
+          <ul className="chips">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+          <div className="spec__links">
+            {p.links.map((l) => <External key={l.href} href={l.href}>{l.label}</External>)}
           </div>
-          <div>
-            <dt>Highlights</dt>
-            <dd>
-              <ul>{p.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Stack</dt>
-            <dd className="spec__mono">{p.stack.join(" / ")}</dd>
-          </div>
-          <div>
-            <dt>Links</dt>
-            <dd className="spec__links">
-              {p.links.map((l) => <External key={l.href} href={l.href}>{l.label}</External>)}
-            </dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </article>
   );
@@ -282,15 +287,18 @@ function Notes() {
           <h2 className="section__title">Recently, in the lab and on stage.</h2>
           <a href="/notes/" className="link">All field notes</a>
         </div>
-        <ol className="notes">
+        <ol className="ncards">
           {NOTES.map((n) => (
-            <li key={n.title}>
-              <time className="notes__date">{n.date}</time>
-              <div>
-                <h3><a href={`/notes/${n.slug}/`}>{n.title}</a></h3>
-                <p>{n.body}</p>
-                <a href={`/notes/${n.slug}/`} className="link notes__more">Read the full note</a>
-              </div>
+            <li key={n.slug}>
+              <a href={`/notes/${n.slug}/`}>
+                <span className="ncards__art">
+                  {n.img
+                    ? <img src={n.img} alt="" loading="lazy" decoding="async" />
+                    : <Icon name={n.icon} size={44} />}
+                </span>
+                <time>{n.date}</time>
+                <h3>{n.title}</h3>
+              </a>
             </li>
           ))}
         </ol>
@@ -324,7 +332,7 @@ function Experience() {
           {STACK.map((g) => (
             <div key={g.cat}>
               <dt>{g.cat}</dt>
-              <dd>{g.items.join(" / ")}</dd>
+              <dd><ul className="chips">{g.items.map((it) => <li key={it}>{it}</li>)}</ul></dd>
             </div>
           ))}
         </dl>
